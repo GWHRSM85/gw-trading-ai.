@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b20"><meta name="description" content="Analizador educativo de mercados y diario de trading"><link rel="manifest" href="manifest.webmanifest"><title>GW Trading AI 1.0</title>
+<style>
+:root{--bg:#08130f;--panel:#10221a;--panel2:#152b21;--line:#294537;--txt:#eef7f0;--muted:#9bb3a3;--green:#4ade80;--red:#fb7185;--gold:#facc15}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,Arial,sans-serif}
+header{padding:18px 16px;background:#102b20;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:#1d5138;display:grid;place-items:center;font-size:22px}
+h1{font-size:19px;margin:0}small,.muted{color:var(--muted)}header p{margin:3px 0 0;color:#b7cbbb;font-size:12px}
+main{max-width:850px;margin:auto;padding:14px}.notice{background:#302a13;border:1px solid #6c5b1a;color:#f8e8a1;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin-bottom:14px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 14px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 13px;border-radius:10px;white-space:nowrap}.tab.active{background:#1b4932;color:white;border-color:#397a54}
+section{display:none}section.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}.k{color:var(--muted);font-size:12px}.v{font-size:22px;font-weight:700;margin-top:5px}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
+h2{font-size:16px;margin:4px 0 12px}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
+input,select,textarea{width:100%;background:#091811;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}
+textarea{min-height:135px;resize:vertical;font-family:ui-monospace,monospace;font-size:12px}
+button{background:#267447;color:white;border:0;padding:11px 14px;border-radius:10px;font-weight:650;margin-top:10px;width:100%}button.secondary{background:#263b30;border:1px solid var(--line)}button.danger{background:#7f2636}
+.result{border-radius:12px;padding:13px;background:#0a1b13;border:1px solid var(--line);margin-top:12px}.signal{font-size:20px;font-weight:800}.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #20382b;font-size:13px}.row:last-child{border:0}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style></head>
+<body>
+<header><div class="brand"><div class="logo">📈</div><div><h1>GW TRADING AI</h1><p>Analizador de mercado · Versión 1.0 · Demo y análisis</p></div></div></header>
+<main>
+<div class="notice"><b>Modo seguro:</b> esta versión no se conecta a IQ Option ni ejecuta órdenes. No introduzcas contraseñas, códigos ni tokens. Las señales son educativas y no garantizan resultados. Utiliza datos históricos o de demostración.</div>
+<nav class="tabs">
+<button class="tab active" data-tab="home">Panel</button><button class="tab" data-tab="analyzer">Analizador</button><button class="tab" data-tab="risk">Riesgo</button><button class="tab" data-tab="journal">Diario</button>
+</nav>
+<section id="home" class="active">
+<div class="grid">
+<div class="card"><div class="k">Estado de conexión</div><div class="v gold">Desconectado</div><small>Sin integración con broker</small></div>
+<div class="card"><div class="k">Señales calculadas</div><div class="v" id="sigCount">0</div><small>En esta sesión</small></div>
+<div class="card"><div class="k">Operaciones registradas</div><div class="v" id="tradeCount">0</div><small>Diario local</small></div>
+<div class="card"><div class="k">Resultado simulado</div><div class="v" id="netResult">$0</div><small>No representa ganancias reales</small></div>
+</div>
+<div class="card"><h2>Flujo de trabajo recomendado</h2>
+<div class="row"><span>1. Obtener velas históricas verificables</span><span>→</span></div>
+<div class="row"><span>2. Analizar tendencia e indicadores</span><span>→</span></div>
+<div class="row"><span>3. Probar reglas con datos no utilizados al entrenar</span><span>→</span></div>
+<div class="row"><span>4. Practicar en demo y registrar resultados</span><span>→</span></div>
+<div class="row"><span>5. Revisar riesgo antes de cualquier operación</span><span>→</span></div>
+</div>
+<div class="card"><h2>Estado del proyecto</h2><p class="muted">Versión 1.0: análisis local de velas OHLC, indicadores EMA/RSI/MACD, lectura técnica explicable, límites de riesgo de referencia y diario. No contiene un modelo de IA entrenado ni conexión de mercado en vivo.</p><p class="muted">La ejecución automática permanece bloqueada hasta verificar una integración autorizada y completar pruebas demo. La aplicación no solicita credenciales del broker.</p></div>
+</section>
+<section id="analyzer">
+<div class="cols">
+<div class="card"><h2>Datos del mercado</h2>
+<label>Clase de mercado</label><select id="marketType"><option>Forex</option><option>Opciones binarias</option><option>CFD</option><option>Acciones</option><option>Índices</option><option>Criptomonedas</option></select>
+<label>Activo (etiqueta)</label><input id="asset" value="EUR/USD" placeholder="Ej. EUR/USD">
+<label>Temporalidad</label><select id="tf"><option>1 minuto</option><option>5 minutos</option><option>15 minutos</option><option>1 hora</option><option>4 horas</option><option>1 día</option></select>
+<label>Pega velas CSV: timestamp,open,high,low,close</label>
+<textarea id="csv" placeholder="2026-01-01 10:00,1.1000,1.1010,1.0990,1.1005&#10;2026-01-01 10:01,1.1005,1.1020,1.1000,1.1015"></textarea>
+<small>Se requieren al menos 30 filas. Separador coma; una vela por línea.</small>
+<button id="analyze">Analizar mercado</button>
+</div>
+<div class="card"><h2>Lectura del motor</h2><div id="analysisResult" class="result muted">Carga datos OHLC para calcular indicadores. No se generan señales sin datos.</div></div>
+</div>
+<div class="card"><h2>Indicadores calculados</h2><div id="indicators" class="muted">Pendiente de análisis.</div></div>
+</section>
+<section id="risk">
+<div class="card"><h2>Configuración de límites (simulación)</h2>
+<label>Capital de referencia (COP)</label><input id="capital" type="number" min="0" value="100000">
+<label>Riesgo máximo por operación (%)</label><input id="riskPct" type="number" min="0.1" max="1" step=".1" value="0.5">
+<label>Pérdida máxima diaria (%)</label><input id="dailyPct" type="number" min="0.1" max="3" step=".1" value="2">
+<label>Máximo de operaciones al día</label><input id="maxTrades" type="number" min="1" max="10" value="3">
+<button id="saveRisk">Guardar límites</button><div id="riskResult" class="result">Riesgo estimado por operación: $500 COP. Límite diario: $2.000 COP.</div>
+<p class="muted">Los topes son controles de disciplina, no protección garantizada frente a pérdidas, deslizamiento o fallos de plataforma.</p>
+</div>
+</section>
+<section id="journal">
+<div class="card"><h2>Registrar operación de práctica</h2>
+<div class="grid"><div><label>Activo</label><input id="jAsset" value="EUR/USD"></div><div><label>Dirección</label><select id="jSide"><option>Alcista</option><option>Bajista</option></select></div><div><label>Importe simulado (COP)</label><input id="jAmount" type="number" value="1000"></div><div><label>Resultado neto (COP)</label><input id="jOutcome" type="number" value="0"></div></div>
+<label>Notas / motivo de entrada</label><input id="jNotes" placeholder="Ej. EMA 9/21 + RSI + MACD">
+<button id="addTrade">Guardar registro</button>
+</div>
+<div class="card"><h2>Historial</h2><div id="journalRows" class="muted">Todavía no hay operaciones.</div><button class="secondary" id="export">Exportar CSV</button><button class="danger" id="clear">Borrar diario local</button></div>
+</section>
+</main><footer>GW TRADING AI · Prototipo educativo · No es asesoría financiera ni un servicio de señales.</footer>
+<script>
+const $=id=>document.getElementById(id); let signalCount=0;
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')}));
+function ema(a,p){let k=2/(p+1),v=a[0],o=[v];for(let i=1;i<a.length;i++){v=a[i]*k+v*(1-k);o.push(v)}return o}
+function rsi(a,p=14){let g=0,l=0;for(let i=1;i<=p;i++){let d=a[i]-a[i-1];if(d>0)g+=d;else l-=d}g/=p;l/=p;let out=Array(p).fill(null);out.push(l===0?100:100-100/(1+g/l));for(let i=p+1;i<a.length;i++){let d=a[i]-a[i-1];g=(g*(p-1)+Math.max(d,0))/p;l=(l*(p-1)+Math.max(-d,0))/p;out.push(l===0?100:100-100/(1+g/l))}return out}
+function parse(){return $('csv').value.trim().split(/\n/).map(line=>line.trim().split(',').map(x=>x.trim())).filter(x=>x.length>=5).map(x=>({t:x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4]})).filter(x=>[x.o,x.h,x.l,x.c].every(Number.isFinite))}
+$('analyze').onclick=()=>{let d=parse();if(d.length<30){$('analysisResult').textContent='Datos insuficientes: pega al menos 30 velas OHLC válidas.';return}let c=d.map(x=>x.c),e9=ema(c,9),e21=ema(c,21),r=rsi(c),m=ema(c,12).map((x,i)=>x-ema(c,26)[i]),sig=ema(m,9),last=c.length-1,up=e9[last]>e21[last],mac=m[last]>sig[last],rv=r[last];let score=(up?1:-1)+(mac?1:-1)+(rv>50?1:-1);let direction=score>=2?'SESGO ALCISTA':score<=-2?'SESGO BAJISTA':'SIN CONFLUENCIA';let cls=score>=2?'green':score<=-2?'red':'gold';signalCount++;$('sigCount').textContent=signalCount;$('analysisResult').innerHTML=`<div class="signal ${cls}">${direction}</div><p class="muted">Lectura técnica orientativa; no es una orden ni una predicción segura.</p><div class="row"><span>Activo / temporalidad</span><b>${$('asset').value} · ${$('tf').value}</b></div><div class="row"><span>Velas analizadas</span><b>${d.length}</b></div><div class="row"><span>Confluencia EMA 9/21</span><b>${up?'Alcista':'Bajista'}</b></div><div class="row"><span>MACD vs señal</span><b>${mac?'Positivo':'Negativo'}</b></div><div class="row"><span>RSI 14</span><b>${rv.toFixed(2)}</b></div><div class="row"><span>Votos técnicos</span><b>${score} de 3</b></div>`;$('indicators').innerHTML=`<div class="row"><span>Último cierre</span><b>${c[last]}</b></div><div class="row"><span>EMA 9</span><b>${e9[last].toFixed(6)}</b></div><div class="row"><span>EMA 21</span><b>${e21[last].toFixed(6)}</b></div><div class="row"><span>RSI 14</span><b>${rv.toFixed(2)}</b></div><div class="row"><span>MACD</span><b>${m[last].toFixed(6)}</b></div><div class="row"><span>Líneas MACD/señal</span><b>${sig[last].toFixed(6)}</b></div>`};
+function money(n){return '$'+Math.round(n).toLocaleString('es-CO')+' COP'}
+function riskCalc(){let c=+$('capital').value||0,r=+$('riskPct').value||0,d=+$('dailyPct').value||0;$('riskResult').textContent=`Riesgo nominal por operación: ${money(c*r/100)}. Límite diario nominal: ${money(c*d/100)}.`}
+$('saveRisk').onclick=riskCalc;['capital','riskPct','dailyPct'].forEach(id=>$(id).addEventListener('input',riskCalc));riskCalc();
+function getTrades(){try{return JSON.parse(localStorage.getItem('gwTrades')||'[]')}catch{return []}}
+function saveTrades(a){localStorage.setItem('gwTrades',JSON.stringify(a));render()}
+function render(){let a=getTrades(),net=a.reduce((s,x)=>s+x.outcome,0);$('tradeCount').textContent=a.length;$('netResult').textContent=money(net);$('netResult').className='v '+(net>=0?'green':'red');$('journalRows').innerHTML=a.length?'<table><thead><tr><th>Fecha</th><th>Activo</th><th>Dirección</th><th>Resultado</th></tr></thead><tbody>'+a.slice().reverse().map(x=>`<tr><td>${x.date}</td><td>${x.asset}</td><td>${x.side}</td><td class="${x.outcome>=0?'green':'red'}">${money(x.outcome)}</td></tr>`).join('')+'</tbody></table>':'Todavía no hay operaciones.'}
+$('addTrade').onclick=()=>{let a=getTrades();a.push({date:new Date().toLocaleString('es-CO'),asset:$('jAsset').value,side:$('jSide').value,amount:+$('jAmount').value||0,outcome:+$('jOutcome').value||0,notes:$('jNotes').value});saveTrades(a);$('jNotes').value=''};
+$('clear').onclick=()=>{if(confirm('¿Borrar todo el diario guardado en este navegador?')){localStorage.removeItem('gwTrades');render()}};
+$('export').onclick=()=>{let a=getTrades(),rows=[['fecha','activo','direccion','importe','resultado','notas'],...a.map(x=>[x.date,x.asset,x.side,x.amount,x.outcome,x.notes])];let csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');let blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='gw-trading-journal.csv';link.click();URL.revokeObjectURL(url)};
+render();
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
