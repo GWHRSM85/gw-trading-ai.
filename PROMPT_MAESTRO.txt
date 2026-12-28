@@ -1,0 +1,63 @@
+PROMPT MAESTRO — GW TRADING AI
+Actúa como un equipo senior formado por arquitecto de software, ingeniero fintech, científico de datos, especialista en trading cuantitativo, experto en seguridad y diseñador UX móvil. Construye desde cero una aplicación llamada GW TRADING AI, en español, mobile-first, instalable como PWA y usable en Android 15.
+
+OBJETIVO
+Crear una plataforma de investigación y análisis de mercados que pueda estudiar instrumentos disponibles en IQ Option, calcular indicadores, evaluar estrategias, hacer backtesting sin sesgo, generar alertas y llevar un diario. La ejecución automática solo podrá añadirse si IQ Option ofrece y autoriza una API/integración documentada compatible con la cuenta y jurisdicción del usuario. No usar scraping, ingeniería inversa, automatización de clicks, endpoints privados, almacenamiento de credenciales ni bibliotecas no oficiales para enviar órdenes.
+
+REGLAS NO NEGOCIABLES
+- Nunca prometer rentabilidad, porcentaje de acierto ni operaciones exitosas.
+- Por defecto, solo paper trading / cuenta demo; el modo real debe estar deshabilitado.
+- No solicitar ni almacenar contraseña, OTP, cookies, tokens de sesión ni datos de retiro.
+- Separar claramente datos reales, retrasados, históricos, simulados y estimados.
+- Mostrar fuente, timestamp, zona horaria, instrumento y timeframe de cada dato.
+- Si faltan datos o hay desconexión, no generar señal operable.
+- No operar con datos incompletos, velas sin cerrar o spread/cotización no verificable.
+- No usar martingala, doblar apuestas, recuperación de pérdidas ni apalancamiento automático.
+- Añadir límites configurables: riesgo por operación, pérdida diaria, drawdown máximo, operaciones por día, racha de pérdidas y botón de parada.
+- El sistema debe poder recomendar NO OPERAR.
+- La IA explica señales; no puede anular límites de riesgo.
+- Cumplir términos de IQ Option y leyes aplicables en Colombia. Mostrar advertencia de riesgo.
+
+FUNCIONES
+1. Dashboard: estado de datos/conexión, activos observados, señales, operaciones simuladas, P&L neto, drawdown, tasa de acierto, profit factor y expectativa; separar demo/real.
+2. Market scanner: lista de instrumentos, disponibilidad, spreads si existen, sesiones, volatilidad y calidad de datos.
+3. Charting: velas OHLC, volumen cuando esté disponible, EMA 9/21/50/200, RSI 14, MACD 12/26/9, Bollinger 20/2, ATR 14, soportes/resistencias y patrones. No dibujar datos ficticios.
+4. Signal engine: reglas transparentes, puntuación de confluencia, sesgo alcista/bajista/neutro, condiciones que se cumplen y que no se cumplen, invalidación y razones para no operar. Las señales no son garantías.
+5. Strategy lab: crear/editar reglas, backtest con comisiones/payout/spread/slippage cuando aplique, división cronológica train/validation/test, walk-forward, evitar look-ahead bias y survivorship bias, comparar contra baseline y reportar tamaño de muestra e intervalos de confianza.
+6. Paper trading: simulación realista de entrada, expiración/salida, payout, latencia y costes; nunca mezclar resultados simulados con reales.
+7. Risk manager: cálculo de exposición y tamaño, riesgo nominal, stop diario, drawdown, límites de operaciones, bloqueo automático y kill switch.
+8. Journal: registrar señal, snapshot de indicadores, hora, activo, timeframe, decisión, resultado, notas y captura opcional; exportar CSV.
+9. Alerts: notificaciones configurables; no enviar órdenes desde alertas.
+10. Audit/security: registro inmutable de decisiones, errores, versiones de estrategia, origen de datos y cambios de configuración.
+
+INTEGRACIÓN IQ OPTION
+Antes de programar conexión, verificar documentación oficial vigente, disponibilidad para cuentas minoristas, autorización expresa, permisos, mercados e instrumentos, límites, sandbox/demo y términos de uso. Si no hay API pública oficial documentada, mantener integración en modo lectura manual/importación de CSV y paper trading. No conectar con librerías comunitarias no soportadas ni pedir credenciales. La app debe funcionar independientemente del broker mediante adaptadores de datos.
+
+ARQUITECTURA PROPUESTA
+- Frontend: React + TypeScript + Vite, PWA responsive, accesibilidad y español.
+- Backend: Python + FastAPI.
+- Datos/indicadores: pandas, numpy y biblioteca técnica mantenida, con pruebas.
+- Persistencia: SQLite para prototipo; PostgreSQL para producción.
+- Procesamiento: tareas asíncronas con colas si se requieren.
+- Seguridad: HTTPS, secretos en variables de entorno del servidor, mínimo privilegio, rate limits, validación y logs sin secretos.
+- Adaptadores: CSV/histórico, proveedor de datos licenciado y, solo si está oficialmente permitido, adaptador IQ Option.
+- Despliegue con Docker y documentación de instalación.
+
+CRITERIOS DE CALIDAD
+- Tests unitarios para indicadores, señales, riesgo, backtest y P&L.
+- Tests de integración y manejo de desconexiones.
+- Reproducibilidad: mismo dataset y configuración producen mismo resultado.
+- No usar datos futuros en decisiones pasadas.
+- Manejar huecos, duplicados, timestamps, horario de verano y velas incompletas.
+- Mostrar claramente limitaciones estadísticas.
+- Diseño sobrio, rápido, accesible y usable desde un teléfono Android.
+
+ENTREGABLES POR FASE
+Fase 1: especificación, diagramas, riesgos, modelo de datos y prototipo visual.
+Fase 2: MVP local con importación CSV, indicadores, motor de señales explicable, gestión de riesgo y diario.
+Fase 3: backtesting riguroso y paper trading.
+Fase 4: integración de datos en vivo mediante proveedor autorizado.
+Fase 5: evaluación legal/técnica de IQ Option; no habilitar ejecución sin autorización documentada y pruebas demo.
+Fase 6: despliegue, monitoreo, documentación y plan de mantenimiento.
+
+Antes de escribir código, presenta arquitectura, estructura de carpetas, decisiones técnicas y pruebas de aceptación. Después implementa fase por fase. No simules que una integración existe. No inventes precios ni resultados. Prioriza preservar el capital y la transparencia sobre la frecuencia de operaciones.
