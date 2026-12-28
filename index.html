@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b20">
+<meta name="description" content="GW Trading AI 2.0: analizador educativo de mercados y diario de trading">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>GW Trading AI 2.0</title>
+<style>
+:root{--bg:#08130f;--panel:#10221a;--panel2:#152b21;--line:#294537;--txt:#eef7f0;--muted:#9bb3a3;--green:#4ade80;--red:#fb7185;--gold:#facc15}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,Arial,sans-serif}
+header{padding:16px;background:#102b20;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:#1d5138;display:grid;place-items:center;font-size:22px}
+h1{font-size:19px;margin:0}small,.muted{color:var(--muted)}header p{margin:3px 0 0;color:#b7cbbb;font-size:12px}
+main{max-width:900px;margin:auto;padding:14px}.notice{background:#302a13;border:1px solid #6c5b1a;color:#f8e8a1;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;margin-bottom:14px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 14px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 13px;border-radius:10px;white-space:nowrap;width:auto;margin:0}.tab.active{background:#1b4932;color:white;border-color:#397a54}
+section{display:none}section.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px}.k{color:var(--muted);font-size:12px}.v{font-size:22px;font-weight:700;margin-top:5px}.green{color:var(--green)}.red{color:var(--red)}.gold{color:var(--gold)}
+h2{font-size:16px;margin:4px 0 12px}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}
+input,select,textarea{width:100%;background:#091811;color:var(--txt);border:1px solid var(--line);border-radius:9px;padding:11px;font:inherit}
+textarea{min-height:145px;resize:vertical;font-family:ui-monospace,monospace;font-size:12px}
+button{background:#267447;color:white;border:0;padding:11px 14px;border-radius:10px;font-weight:650;margin-top:10px;width:100%}button.secondary{background:#263b30;border:1px solid var(--line)}button.danger{background:#7f2636}
+.result{border-radius:12px;padding:13px;background:#0a1b13;border:1px solid var(--line);margin-top:12px}.signal{font-size:20px;font-weight:800}.row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #20382b;font-size:13px}.row:last-child{border:0}
+.cols{display:grid;grid-template-columns:1fr;gap:10px}table{width:100%;border-collapse:collapse;font-size:12px;overflow-wrap:anywhere}td,th{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.inline{display:grid;grid-template-columns:1fr 1fr;gap:9px}.status{padding:10px;border-radius:10px;background:#0a1b13;border:1px solid var(--line);font-size:13px}
+@media(min-width:680px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.cols{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">📈</div><div><h1>GW TRADING AI</h1><p>Versión 2.0 · Análisis educativo y práctica</p></div></div></header>
+<main>
+<div class="notice"><b>Modo seguro:</b> esta aplicación no está conectada a un broker ni recibe cotizaciones en vivo. Analiza únicamente las velas CSV que tú suministres. No ejecuta órdenes. Las lecturas son educativas y no garantizan resultados. Nunca pegues contraseñas, códigos ni tokens.</div>
+<nav class="tabs" aria-label="Secciones">
+<button class="tab active" data-tab="home">Panel</button><button class="tab" data-tab="analyzer">Analizador</button><button class="tab" data-tab="risk">Riesgo</button><button class="tab" data-tab="journal">Diario</button>
+</nav>
+<section id="home" class="active">
+<div class="grid">
+<div class="card"><div class="k">Datos en vivo</div><div class="v gold">No conectado</div><small>Requiere proveedor externo</small></div>
+<div class="card"><div class="k">Análisis realizados</div><div class="v" id="sigCount">0</div><small>En esta sesión</small></div>
+<div class="card"><div class="k">Operaciones registradas</div><div class="v" id="tradeCount">0</div><small>Diario local</small></div>
+<div class="card"><div class="k">Resultado simulado</div><div class="v" id="netResult">$0 COP</div><small>No son ganancias reales</small></div>
+</div>
+<div class="card"><h2>Cómo utilizarla</h2>
+<div class="row"><span>1. Elige una clase de mercado y un activo.</span><span>→</span></div>
+<div class="row"><span>2. Selecciona la temporalidad de tus velas.</span><span>→</span></div>
+<div class="row"><span>3. Pega al menos 30 velas OHLC en orden cronológico.</span><span>→</span></div>
+<div class="row"><span>4. Analiza y revisa la explicación y los riesgos.</span><span>→</span></div>
+<div class="row"><span>5. Practica en demo y registra cada resultado.</span><span>→</span></div>
+<p class="hint">El catálogo permite seleccionar activos conocidos, pero no significa que todos estén disponibles en tu plataforma o broker. Comprueba siempre el nombre exacto y la fuente de los datos.</p></div>
+<div class="card"><h2>Estado del proyecto</h2><p class="muted">Incluye catálogo local de activos, búsqueda, temporalidades, validación de velas, EMA 9/21, RSI 14, MACD, lectura prudente COMPRA / VENTA / ESPERAR y diario local. No contiene IA entrenada, cotizaciones en vivo ni conexión de broker.</p></div>
+</section>
+<section id="analyzer">
+<div class="cols">
+<div class="card"><h2>Seleccionar mercado</h2>
+<label for="marketType">Clase de mercado</label><select id="marketType">
+<option value="Criptomonedas">Criptomonedas</option><option value="Forex">Forex</option><option value="Acciones">Acciones</option><option value="Índices">Índices</option><option value="Materias primas">Materias primas</option><option value="Otros">Otros instrumentos</option>
+</select>
+<label for="assetSearch">Buscar activo por nombre o símbolo</label><input id="assetSearch" type="search" placeholder="Ej. Bitcoin, BTC, EUR..." autocomplete="off">
+<label for="asset">Activo disponible</label><select id="asset"></select>
+<p class="hint" id="assetHint">Selecciona un activo del catálogo. Puedes buscarlo arriba.</p>
+<div class="inline">
+<div><label for="tf">Temporalidad de las velas</label><select id="tf"><option>1 minuto</option><option selected>5 minutos</option><option>15 minutos</option><option>30 minutos</option><option>1 hora</option><option>4 horas</option><option>1 día</option><option>1 semana</option></select></div>
+<div><label for="dataSource">Origen de datos</label><select id="dataSource"><option>CSV histórico</option><option>CSV de demo</option></select></div>
+</div>
+<label for="csv">Pega velas CSV: timestamp,open,high,low,close</label>
+<textarea id="csv" spellcheck="false" placeholder="2026-12-27 10:00,1.1000,1.1010,1.0990,1.1005&#10;2026-12-27 10:05,1.1005,1.1020,1.1000,1.1015"></textarea>
+<small>Se requieren al menos 30 filas válidas. Una vela por línea, separada por comas. Usa punto decimal y orden cronológico.</small>
+<button id="analyze">Analizar mercado</button>
+</div>
+<div class="card"><h2>Resultado del análisis</h2><div id="analysisResult" class="result muted" aria-live="polite">Selecciona un activo y carga datos OHLC. No se generan señales sin datos válidos.</div></div>
+</div>
+<div class="card"><h2>Indicadores calculados</h2><div id="indicators" class="muted">Pendiente de análisis.</div></div>
+</section>
+<section id="risk">
+<div class="card"><h2>Límites de riesgo para práctica</h2>
+<label for="capital">Capital de referencia (COP)</label><input id="capital" type="number" min="1" step="1" value="100000">
+<label for="riskPct">Riesgo máximo por operación (%)</label><input id="riskPct" type="number" min="0.1" max="1" step="0.1" value="0.5">
+<label for="dailyPct">Pérdida máxima diaria (%)</label><input id="dailyPct" type="number" min="0.1" max="3" step="0.1" value="2">
+<label for="maxTrades">Máximo de operaciones al día</label><input id="maxTrades" type="number" min="1" max="10" step="1" value="3">
+<button id="saveRisk">Validar y guardar límites</button><div id="riskResult" class="result" aria-live="polite"></div>
+<p class="hint">Son topes de referencia para disciplina. Esta versión no bloquea órdenes de un broker porque no está conectada a ninguno. El riesgo real puede superar el estimado por spreads, deslizamiento, gaps o fallos.</p>
+</div>
+</section>
+<section id="journal">
+<div class="card"><h2>Registrar operación de práctica</h2>
+<div class="grid"><div><label for="jAsset">Activo</label><select id="jAsset"></select></div><div><label for="jSide">Dirección</label><select id="jSide"><option>Alcista</option><option>Bajista</option></select></div><div><label for="jAmount">Importe simulado (COP)</label><input id="jAmount" type="number" min="0" step="1" value="1000"></div><div><label for="jOutcome">Resultado neto simulado (COP)</label><input id="jOutcome" type="number" step="1" value="0"></div></div>
+<label for="jNotes">Notas / motivo</label><input id="jNotes" maxlength="300" placeholder="Ej. EMA 9/21 + RSI + MACD">
+<button id="addTrade">Guardar registro</button>
+</div>
+<div class="card"><h2>Historial</h2><div id="journalRows" class="muted">Todavía no hay operaciones.</div><button class="secondary" id="export">Exportar CSV</button><button class="danger" id="clear">Borrar diario local</button></div>
+</section>
+</main><footer>GW TRADING AI 2.0 · Prototipo educativo · No es asesoría financiera ni un servicio de señales.</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+let signalCount=0;
+const catalog={
+'Criptomonedas':[['Bitcoin','BTC/USDT'],['Ethereum','ETH/USDT'],['Solana','SOL/USDT'],['XRP','XRP/USDT'],['BNB','BNB/USDT'],['Dogecoin','DOGE/USDT'],['Cardano','ADA/USDT'],['Avalanche','AVAX/USDT'],['Chainlink','LINK/USDT'],['Litecoin','LTC/USDT'],['Bitcoin','BTC/USD'],['Ethereum','ETH/USD']],
+'Forex':[['Euro / Dólar','EUR/USD'],['Libra / Dólar','GBP/USD'],['Dólar / Yen','USD/JPY'],['Dólar / Franco suizo','USD/CHF'],['Dólar / Dólar canadiense','USD/CAD'],['Dólar / Peso colombiano','USD/COP'],['Dólar australiano / Dólar','AUD/USD'],['Dólar neozelandés / Dólar','NZD/USD'],['Euro / Libra','EUR/GBP'],['Euro / Yen','EUR/JPY']],
+'Acciones':[['Apple','AAPL'],['Microsoft','MSFT'],['Nvidia','NVDA'],['Amazon','AMZN'],['Alphabet / Google','GOOGL'],['Meta Platforms','META'],['Tesla','TSLA'],['Berkshire Hathaway B','BRK.B'],['Coca-Cola','KO'],['Walmart','WMT'],['Netflix','NFLX'],['AMD','AMD']],
+'Índices':[['S&P 500','SPX'],['Nasdaq 100','NDX'],['Dow Jones Industrial','DJI'],['Russell 2000','RUT'],['DAX 40','DAX'],['FTSE 100','UKX'],['Euro Stoxx 50','SX5E'],['IBEX 35','IBEX'],['COLCAP','COLCAP']],
+'Materias primas':[['Oro','XAU/USD'],['Plata','XAG/USD'],['Petróleo WTI','WTI'],['Petróleo Brent','BRENT'],['Gas natural','NATGAS'],['Cobre','COPPER']],
+'Otros':[['Instrumento personalizado','PERSONALIZADO'],['Fondo cotizado S&P 500','SPY'],['Fondo cotizado Nasdaq 100','QQQ'],['ETF oro','GLD']]
+};
+function fillAssets(){
+ const type=$('marketType').value, q=$('assetSearch').value.trim().toLowerCase(), list=catalog[type]||[];
+ const filtered=list.filter(x=>(x[0]+' '+x[1]).toLowerCase().includes(q));
+ const sel=$('asset'), previous=sel.value; sel.replaceChildren();
+ filtered.forEach(([name,symbol])=>{const o=document.createElement('option');o.value=symbol;o.textContent=name+' · '+symbol;sel.append(o)});
+ if([...sel.options].some(o=>o.value===previous))sel.value=previous;
+ $('assetHint').textContent=filtered.length?`${filtered.length} activo(s) en el catálogo local. Confirma que tu proveedor de datos use el mismo símbolo.`:'No hay coincidencias. Prueba otro nombre o cambia la clase de mercado.';
+ if(type==='Otros'&&filtered.length===1&&filtered[0][1]==='PERSONALIZADO')$('assetHint').textContent='Este elemento es solo una etiqueta: escribe el símbolo en una fuente de datos externa y verifica que sea compatible.';
+}
+$('marketType').addEventListener('change',()=>{$('assetSearch').value='';fillAssets();syncJournalAssets()});
+$('assetSearch').addEventListener('input',fillAssets);
+function syncJournalAssets(){const s=$('jAsset');s.replaceChildren();Object.entries(catalog).forEach(([group,items])=>items.forEach(([name,symbol])=>{if(symbol!=='PERSONALIZADO'){const o=document.createElement('option');o.value=symbol;o.textContent=name+' · '+symbol;s.append(o)}}));}
+fillAssets();syncJournalAssets();
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));document.querySelectorAll('section').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')}));
+function ema(a,p){const k=2/(p+1);let v=a[0];const out=[v];for(let i=1;i<a.length;i++){v=a[i]*k+v*(1-k);out.push(v)}return out}
+function rsi(a,p=14){let g=0,l=0;for(let i=1;i<=p;i++){const d=a[i]-a[i-1];if(d>0)g+=d;else l-=d}g/=p;l/=p;const out=Array(p).fill(null);out.push(l===0?(g===0?50:100):100-100/(1+g/l));for(let i=p+1;i<a.length;i++){const d=a[i]-a[i-1];g=(g*(p-1)+Math.max(d,0))/p;l=(l*(p-1)+Math.max(-d,0))/p;out.push(l===0?(g===0?50:100):100-100/(1+g/l))}return out}
+function parseCSV(){
+ const lines=$('csv').value.trim().split(/\r?\n/).filter(Boolean), rows=[];
+ for(let i=0;i<lines.length;i++){
+  const p=lines[i].split(',').map(x=>x.trim());
+  if(p.length<5)continue;
+  const [t,o,h,l,c]=p, row={t,o:Number(o),h:Number(h),l:Number(l),c:Number(c)};
+  if(![row.o,row.h,row.l,row.c].every(Number.isFinite)||![row.o,row.h,row.l,row.c].every(Number.isFinite))continue;
+  if(row.o<=0||row.h<=0||row.l<=0||row.c<=0||row.h<row.l||row.h<Math.max(row.o,row.c)||row.l>Math.min(row.o,row.c))continue;
+  rows.push(row);
+ }
+ return rows;
+}
+function safeText(el,value){el.textContent=String(value)}
+$('analyze').addEventListener('click',()=>{
+ const d=parseCSV(), result=$('analysisResult'), indicators=$('indicators');
+ if(d.length<30){safeText(result,'Datos insuficientes o incorrectos: se necesitan al menos 30 velas OHLC válidas. Revisa separadores, precios y máximos/mínimos.');safeText(indicators,'Análisis pendiente.');return}
+ const c=d.map(x=>x.c),e9=ema(c,9),e21=ema(c,21),r=rsi(c),m=ema(c,12).map((x,i)=>x-ema(c,26)[i]),sig=ema(m,9),last=c.length-1;
+ const up=e9[last]>e21[last],mac=m[last]>sig[last],rv=r[last],score=(up?1:-1)+(mac?1:-1)+(rv>50?1:-1);
+ let signal='ESPERAR',why=[];
+ if(up&&mac&&rv>=50&&rv<70){signal='COMPRA';why.push('EMA 9 está por encima de EMA 21','MACD está por encima de su señal','RSI acompaña sin superar 70');}
+ else if(!up&&!mac&&rv<=50&&rv>30){signal='VENTA';why.push('EMA 9 está por debajo de EMA 21','MACD está por debajo de su señal','RSI acompaña sin caer por debajo de 30');}
+ else {
+  if(rv>=70)why.push('RSI elevado: posible sobrecompra; evita perseguir el precio');
+  else if(rv<=30)why.push('RSI bajo: posible sobreventa; espera confirmación');
+  if(up!==mac)why.push('Los indicadores no coinciden');
+  if(up&&mac&&rv<50)why.push('El impulso no confirma la tendencia');
+  if(!up&&!mac&&rv>50)why.push('El impulso no confirma la tendencia bajista');
+  if(!why.length)why.push('No hay confluencia suficiente entre indicadores');
+ }
+ signalCount++;safeText($('sigCount'),signalCount);
+ const cls=signal==='COMPRA'?'green':signal==='VENTA'?'red':'gold';
+ result.replaceChildren();
+ const heading=document.createElement('div');heading.className='signal '+cls;heading.textContent=signal;result.append(heading);
+ const p=document.createElement('p');p.className='muted';p.textContent='Lectura técnica orientativa. No es una orden ni una predicción segura.';result.append(p);
+ const pairs=[['Activo / temporalidad',$('asset').selectedOptions[0]?.textContent+' · '+$('tf').value],['Velas válidas',d.length],['Sesgo EMA 9/21',up?'Alcista':'Bajista'],['MACD vs señal',mac?'Positivo':'Negativo'],['RSI 14',rv.toFixed(2)],['Votos técnicos',score+' de 3']];
+ pairs.forEach(([a,b])=>{const row=document.createElement('div');row.className='row';const x=document.createElement('span'),y=document.createElement('b');x.textContent=a;y.textContent=b;row.append(x,y);result.append(row)});
+ const explain=document.createElement('p');explain.className='hint';explain.textContent='Motivo: '+why.join('. ')+'.';result.append(explain);
+ indicators.replaceChildren();
+ [['Último cierre',c[last]],['EMA 9',e9[last].toFixed(6)],['EMA 21',e21[last].toFixed(6)],['RSI 14',rv.toFixed(2)],['MACD',m[last].toFixed(6)],['Señal MACD',sig[last].toFixed(6)],['Máximo de última vela',d[last].h],['Mínimo de última vela',d[last].l]].forEach(([a,b])=>{const row=document.createElement('div');row.className='row';const x=document.createElement('span'),y=document.createElement('b');x.textContent=a;y.textContent=b;row.append(x,y);indicators.append(row)});
+});
+function money(n){return '$'+Math.round(n).toLocaleString('es-CO')+' COP'}
+function riskCalc(){
+ const c=Number($('capital').value),r=Number($('riskPct').value),d=Number($('dailyPct').value),m=Number($('maxTrades').value);
+ const valid=Number.isFinite(c)&&c>0&&r>=0.1&&r<=1&&d>=0.1&&d<=3&&Number.isInteger(m)&&m>=1&&m<=10;
+ if(!valid){safeText($('riskResult'),'Revisa los valores: capital mayor que 0; riesgo por operación entre 0,1% y 1%; pérdida diaria entre 0,1% y 3%; máximo de 1 a 10 operaciones.');return}
+ safeText($('riskResult'),`Límite nominal por operación: ${money(c*r/100)}. Límite nominal diario: ${money(c*d/100)}. Máximo de operaciones: ${m}.`);
+}
+$('saveRisk').addEventListener('click',riskCalc);['capital','riskPct','dailyPct','maxTrades'].forEach(id=>$(id).addEventListener('input',riskCalc));riskCalc();
+function getTrades(){try{const a=JSON.parse(localStorage.getItem('gwTrades')||'[]');return Array.isArray(a)?a:[]}catch{return []}}
+function saveTrades(a){try{localStorage.setItem('gwTrades',JSON.stringify(a));render()}catch{safeText($('journalRows'),'No se pudo guardar. Comprueba el almacenamiento del navegador.')}}
+function render(){
+ const a=getTrades(),net=a.reduce((s,x)=>s+(Number(x.outcome)||0),0);
+ safeText($('tradeCount'),a.length);safeText($('netResult'),money(net));$('netResult').className='v '+(net>=0?'green':'red');
+ const target=$('journalRows');target.replaceChildren();
+ if(!a.length){safeText(target,'Todavía no hay operaciones.');return}
+ const table=document.createElement('table'),thead=document.createElement('thead'),trh=document.createElement('tr');
+ ['Fecha','Activo','Dirección','Resultado'].forEach(t=>{const th=document.createElement('th');th.textContent=t;trh.append(th)});thead.append(trh);table.append(thead);
+ const tbody=document.createElement('tbody');
+ a.slice().reverse().forEach(x=>{const tr=document.createElement('tr');[x.date,x.asset,x.side,money(Number(x.outcome)||0)].forEach((v,i)=>{const td=document.createElement('td');td.textContent=String(v??'');if(i===3)td.className=(Number(x.outcome)||0)>=0?'green':'red';tr.append(td)});tbody.append(tr)});
+ table.append(tbody);target.append(table);
+}
+$('addTrade').addEventListener('click',()=>{
+ const amount=Number($('jAmount').value),outcome=Number($('jOutcome').value);
+ if(!Number.isFinite(amount)||amount<0||!Number.isFinite(outcome)){alert('Revisa el importe y el resultado.');return}
+ const a=getTrades();a.push({date:new Date().toLocaleString('es-CO'),asset:$('jAsset').value,side:$('jSide').value,amount,outcome,notes:$('jNotes').value.slice(0,300)});saveTrades(a);$('jNotes').value='';
+});
+$('clear').addEventListener('click',()=>{if(confirm('¿Borrar todo el diario guardado en este navegador?')){localStorage.removeItem('gwTrades');render()}});
+$('export').addEventListener('click',()=>{
+ const a=getTrades(),rows=[['fecha','activo','direccion','importe','resultado','notas'],...a.map(x=>[x.date,x.asset,x.side,x.amount,x.outcome,x.notes])];
+ const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n');
+ const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='gw-trading-journal.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
