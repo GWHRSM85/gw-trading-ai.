@@ -1,5 +1,7 @@
+
 {
-  "name": "GW Trading AI",
+  "id": "./",
+  "name": "GW TRADING AI 1.0",
   "short_name": "GW Trading",
   "description": "Analizador educativo de mercados y diario de trading",
   "lang": "es-CO",
@@ -8,6 +10,5 @@
   "display": "standalone",
   "orientation": "portrait",
   "theme_color": "#102b20",
-  "background_color": "#08130f",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "background_color": "#08130f"
 }
