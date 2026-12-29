@@ -1,9 +1,0 @@
-GW TRADING AI 1.0 — PROTOTIPO PWA
-
-Contenido: index.html, manifest.webmanifest, sw.js, icon.svg y PROMPT_MAESTRO.txt.
-
-Instalación Android: publicar estos archivos en un hosting HTTPS estático (por ejemplo, GitHub Pages) y abrir la URL en Chrome. En Chrome: menú ⋮ > Instalar aplicación o Añadir a pantalla de inicio. Para desarrollo local, abrir index.html permite probar la interfaz, pero la instalación PWA y el modo offline requieren servirla por HTTPS o localhost.
-
-Funciones: importar/pegar velas OHLC CSV; EMA 9/21, RSI 14, MACD; lectura de confluencia; calculadora de riesgo; diario local y exportación CSV.
-
-No se conecta a IQ Option, no recibe precios en vivo, no tiene IA entrenada y no ejecuta órdenes. La automatización queda bloqueada hasta confirmar una API/integración autorizada por IQ Option y completar validación en demo. No introduzcas credenciales, contraseñas, OTP, cookies ni tokens.
