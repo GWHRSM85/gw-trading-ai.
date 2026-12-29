@@ -1,0 +1,24 @@
+# GW Trading AI 3.0 — Conector de datos DEMO
+
+## Archivos
+- `index.html`: aplicación web actualizada; conserva analizador y diario local.
+- `manifest.webmanifest`: identidad PWA 3.0.
+- `sw.js`: caché renovada para forzar la actualización.
+- `worker.js`: proxy seguro para Twelve Data en Cloudflare Workers.
+
+## Seguridad y alcance
+La clave Twelve Data **no debe pegarse en `index.html`, GitHub ni en el chat**. Se configura como secreto `TWELVE_DATA_API_KEY` en Cloudflare. El Worker limita esta primera integración a EUR/USD de 5 minutos y requiere un origen exacto en `ALLOWED_ORIGIN`. No ejecuta operaciones ni se conecta a IQ Option.
+
+## Configuración pendiente
+1. Crear una cuenta Basic en https://twelvedata.com/pricing y obtener la API key.
+2. Crear un Cloudflare Worker y publicar `worker.js`.
+3. En Settings / Variables and Secrets del Worker, crear el secreto `TWELVE_DATA_API_KEY` con la clave (no compartirla públicamente).
+4. Crear la variable de texto `ALLOWED_ORIGIN` con el origen exacto de GitHub Pages, por ejemplo `https://usuario.github.io` (sin ruta final). Debe ser el dominio real de publicación.
+5. Copiar la URL HTTPS del Worker. En la aplicación, pegarla en “Dirección del servidor seguro” y pulsar “Guardar servidor”.
+6. Pulsar “Obtener velas ahora”. La app descarga hasta 100 velas, las carga en el analizador y calcula los indicadores existentes.
+
+## Límites
+El plan Basic indica 8 créditos por minuto y 800 al día. La aplicación actualiza cada 5 minutos mientras está abierta y visible; evita refrescos manuales repetidos. Los permisos de uso de datos de Twelve Data distinguen uso personal/interno y uso comercial o exposición a usuarios externos. Si se publica como servicio para terceros o se monetiza mostrando esos datos, revisa y contrata la licencia comercial correspondiente antes de distribuirlo.
+
+## Prueba
+Primero valida que el Worker responda desde la app con `EUR/USD`, `5min` y un lote de velas. Si aparece error CORS, revisa `ALLOWED_ORIGIN`. Si aparece error de autenticación o cuota, revisa el secreto y el panel de uso de Twelve Data.
